@@ -14,24 +14,33 @@ fn part1(file_string: &str) -> u64 {
         .split("\n\n")
         .map(|group| group.split_whitespace().collect())
         .collect();
-    // println!("Answers: {answers:?}");
+
+    let mut total_answer_count: u64 = 0; 
+
     for (group_idx, group) in answers.iter().enumerate() {
-        println!("Group {group_idx}");
+        log::debug!("Group {group_idx}");
+        let mut group_answer_count: HashMap<char, usize> = HashMap::new();
+
         for (person_idx, &person_answers) in group.iter().enumerate() {
-            println!("Person {person_idx}: {person_answers}");
-            let mut answer_count: HashMap<char, usize> = HashMap::new();
-            for answer in person_answers.as_bytes() {
-                println!("Answer: {answer}");
+            log::debug!("Person {person_idx}: {person_answers}");
+            for answer in person_answers.chars() {
+                group_answer_count.entry(answer).and_modify(|cnt| *cnt += 1).or_insert(1);
             }
-
-
         }
-        println!();
+        log::debug!("Group answer count: {group_answer_count:?}"); 
+        let group_total = group_answer_count.keys().len();
+
+        total_answer_count += u64::try_from(group_total).unwrap();
     }
-    0
+    total_answer_count
 }
 
-fn part2(_lines: &str) -> u64 {
+fn part2(file_string: &str) -> u64 {
+   let answers: Vec<Vec<&str>> = file_string
+        .split("\n\n")
+        .map(|group| group.split_whitespace().collect())
+        .collect();
+    log::info!("Answers: ");
     0
 }
 
