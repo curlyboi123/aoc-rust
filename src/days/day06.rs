@@ -15,7 +15,7 @@ fn part1(file_string: &str) -> u64 {
         .map(|group| group.split_whitespace().collect())
         .collect();
 
-    let mut total_answer_count: u64 = 0; 
+    let mut total_answer_count: u64 = 0;
 
     for (group_idx, group) in answers.iter().enumerate() {
         log::debug!("Group {group_idx}");
@@ -24,10 +24,13 @@ fn part1(file_string: &str) -> u64 {
         for (person_idx, &person_answers) in group.iter().enumerate() {
             log::debug!("Person {person_idx}: {person_answers}");
             for answer in person_answers.chars() {
-                group_answer_count.entry(answer).and_modify(|cnt| *cnt += 1).or_insert(1);
+                group_answer_count
+                    .entry(answer)
+                    .and_modify(|cnt| *cnt += 1)
+                    .or_insert(1);
             }
         }
-        log::debug!("Group answer count: {group_answer_count:?}"); 
+        log::debug!("Group answer count: {group_answer_count:?}");
         let group_total = group_answer_count.keys().len();
 
         total_answer_count += u64::try_from(group_total).unwrap();
@@ -36,7 +39,7 @@ fn part1(file_string: &str) -> u64 {
 }
 
 fn part2(file_string: &str) -> u64 {
-   let answers: Vec<Vec<&str>> = file_string
+    let answers: Vec<Vec<&str>> = file_string
         .split("\n\n")
         .map(|group| group.split_whitespace().collect())
         .collect();
